@@ -2,6 +2,18 @@
 
 A Claude Code skill that makes the agent write a Python script to draw step-by-step animated diagrams for a technical blog post. The output is one WebP per step plus a `steps.json`, instead of a GIF.
 
+## Example
+
+Made from the "Shipping Kubernetes Logs to an External System" section of [Kubernetes Logs Simplified](https://carlosneto.dev/blog/2025/2025-06-22-kubernetes-logs-simplified/). Five steps: the runtime writes the log file, the kubelet links it, a DaemonSet mounts `/var/log` into Fluent Bit on every node, Fluent Bit adds pod labels from the Kubernetes API, and it ships the logs to OpenSearch.
+
+![Animated diagram of Kubernetes pod logs reaching an external system](examples/kubernetes-log-shipping/preview.webp)
+
+This preview loops all five steps in one file. A blog post gets the per-step files in [steps/](examples/kubernetes-log-shipping/steps), so the reader controls the pace. The script is [generate.py](examples/kubernetes-log-shipping/generate.py) and the drawing helpers are in [diagram_lib.py](examples/kubernetes-log-shipping/diagram_lib.py). To rebuild it:
+
+```bash
+cd animated-diagrams/examples/kubernetes-log-shipping && python3 generate.py
+```
+
 ## Install
 
 Link the folder into your skills directory:

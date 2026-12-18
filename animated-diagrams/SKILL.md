@@ -52,6 +52,8 @@ Plan the steps first. Show the user the list (step, caption, what moves) and wai
 5. Split by step: every frame carries a dot index (its step). Group frames by dot
    and build one WebP per step, with -loop 1 (plays once and holds on the last
    frame). Sum the frame durations into steps.json.
+   A full working script is in examples/kubernetes-log-shipping/generate.py, with
+   the helpers in diagram_lib.py. Copy them instead of rewriting the helpers.
 6. Required tools: python3, rsvg-convert, img2webp. Do not use GIF, ffmpeg
    screen capture, or a full-length looping WebP.
 
