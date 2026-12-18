@@ -1,6 +1,17 @@
-You are going to create step-by-step animated diagrams for a technical blog post.
-They are NOT GIFs and NOT screen recordings. Each animation is drawn by a Python
-script, frame by frame, as SVG, then converted to animated WebP files.
+---
+name: animated-diagrams
+description: |
+  Create step-by-step animated diagrams for a technical blog post. A Python script
+  draws each frame as SVG and builds one WebP per step plus a steps.json, not a GIF.
+  Use when the user asks for an animation, animated diagram, or GIF for a post or
+  a section of a post, or asks to redo one after the text changed.
+---
+
+# Animated diagrams
+
+Create step-by-step animated diagrams for a technical blog post. They are NOT GIFs and NOT screen recordings. Each animation is drawn by a Python script, frame by frame, as SVG, then converted to animated WebP files.
+
+Get the topic and the source text from the user's request. If they point to a post or a section, read it from the file. The animation must follow that text, one step per idea, in the same order and with the same terms.
 
 ## What to deliver
 
@@ -17,12 +28,7 @@ script, frame by frame, as SVG, then converted to animated WebP files.
 
 ## What the animation must show
 
-Topic: [TOPIC, e.g. how an eBPF program is compiled, loaded, and attached]
-Source text (the animation must follow it, one step per idea, in the same order
-and with the same terms): [PASTE THE SECTION TEXT HERE]
-
-Plan the steps first and show me the list (step, caption, what moves) before
-drawing. Use 4 to 6 steps. One step = one progress dot = one idea.
+Plan the steps first. Show the user the list (step, caption, what moves) and wait for their approval before drawing. Use 4 to 6 steps. One step = one progress dot = one idea.
 
 ## How it is made (the pipeline)
 
@@ -85,11 +91,11 @@ step, using the same terms as the post.
 ## Accuracy rules
 
 Never invent numbers, versions, or behavior. Every label must match the post
-text and its sources. If a detail is not in the text, leave it out or ask me.
+text and its sources. If a detail is not in the text, leave it out or ask the user.
 
 ## Check before delivering
 
 Render the LAST frame of each step to a PNG and look at it. Check that nothing
 overlaps, text fits its box, the highlighted element is the one the caption
 talks about, and the final frame closes the step. Fix and re-render before
-giving me the files.
+delivering the files.

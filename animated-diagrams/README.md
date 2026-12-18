@@ -1,14 +1,21 @@
 # animated-diagrams
 
-A prompt for an AI agent that writes a Python script to draw step-by-step animated diagrams for a technical blog post. The output is one WebP per step plus a `steps.json`, instead of a GIF.
+A Claude Code skill that makes the agent write a Python script to draw step-by-step animated diagrams for a technical blog post. The output is one WebP per step plus a `steps.json`, instead of a GIF.
+
+## Install
+
+Link the folder into your skills directory:
+
+```bash
+ln -s ~/Documents/c-neto/my-ai-playground/animated-diagrams ~/.claude/skills/animated-diagrams
+```
 
 ## How to use
 
-1. Open [prompt.md](prompt.md) and replace `[TOPIC]` and `[PASTE THE SECTION TEXT HERE]`.
-2. Paste it into an agent that can run shell commands and view images, such as Claude Code, running in the blog repo.
-3. Review the step plan the agent shows first, then let it draw.
-4. Open the last frame of each step before publishing. The agent renders them as PNGs for this.
-5. When the post text changes, edit the script and run it again.
+1. In the blog repo, ask for an animation or run `/animated-diagrams`, naming the post or section to animate.
+2. Review the step plan the agent shows first, then let it draw.
+3. Open the last frame of each step before publishing. The agent renders them as PNGs for this.
+4. When the post text changes, ask for the animation again. The agent edits the script and runs it.
 
 ## Requirements
 
@@ -34,8 +41,8 @@ The diagrams use Inter for text and Menlo for code. Without them, `rsvg-convert`
 
 Each `step-N.webp` plays once and holds on its last frame. `steps.json` lists the files in order with each step's duration, for the player.
 
-The prompt also asks for the embed block, which assumes a Sphinx site with an `animation` directive. For another site, drop that block and use your own player.
+The skill also asks for the embed block, which assumes a Sphinx site with an `animation` directive. For another site, drop that block and use your own player.
 
 ## Changing the style
 
-The colors, fonts, header, and caption rules live in the "Visual style" and "Caption rules" sections of [prompt.md](prompt.md). Edit them there.
+The colors, fonts, header, and caption rules live in the "Visual style" and "Caption rules" sections of [SKILL.md](SKILL.md). Edit them there.
